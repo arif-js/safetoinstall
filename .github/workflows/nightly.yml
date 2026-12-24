@@ -1,0 +1,28 @@
+name: Nightly top 1,000
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  false-alarms:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: False alarm rate on the top 1,000 npm packages stays under 2 percent
+        run: npm run test:top1000 -- --count 1000 --max-rate 2 --report top1000-report.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: top1000-report
+          path: top1000-report.json

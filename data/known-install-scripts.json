@@ -1,0 +1,344 @@
+{
+ "note": "Packages whose install scripts are known and expected. A match needs both the name and a publisher seen on recent versions; a version from any other publisher gets the normal install script warning.",
+ "generated": "2026-12-24",
+ "packages": [
+  {
+   "name": "esbuild",
+   "publishers": [
+    "evanw",
+    "trusted:github"
+   ]
+  },
+  {
+   "name": "pnpm",
+   "publishers": [
+    "trusted:github"
+   ]
+  },
+  {
+   "name": "core-js",
+   "publishers": [
+    "zloirock"
+   ]
+  },
+  {
+   "name": "core-js-pure",
+   "publishers": [
+    "zloirock"
+   ]
+  },
+  {
+   "name": "sharp",
+   "publishers": [
+    "trusted:github"
+   ]
+  },
+  {
+   "name": "@swc/core",
+   "publishers": [
+    "trusted:github"
+   ]
+  },
+  {
+   "name": "puppeteer",
+   "publishers": [
+    "trusted:github"
+   ]
+  },
+  {
+   "name": "cypress",
+   "publishers": [
+    "cypress-npm-publisher"
+   ]
+  },
+  {
+   "name": "bcrypt",
+   "publishers": [
+    "amitosh",
+    "defunctzombie",
+    "ncb000gt",
+    "shtylman"
+   ]
+  },
+  {
+   "name": "sqlite3",
+   "publishers": [
+    "daniellockyer",
+    "jonatan-ghost",
+    "kewde_",
+    "mapsam",
+    "springmeyer"
+   ]
+  },
+  {
+   "name": "better-sqlite3",
+   "publishers": [
+    "joshuawise",
+    "trusted:github"
+   ]
+  },
+  {
+   "name": "protobufjs",
+   "publishers": [
+    "dcode",
+    "fenster",
+    "trusted:github"
+   ]
+  },
+  {
+   "name": "nx",
+   "publishers": [
+    "trusted:github"
+   ]
+  },
+  {
+   "name": "@parcel/watcher",
+   "publishers": [
+    "devongovett"
+   ]
+  },
+  {
+   "name": "msw",
+   "publishers": [
+    "trusted:github"
+   ]
+  },
+  {
+   "name": "unrs-resolver",
+   "publishers": [
+    "jounqin",
+    "trusted:github"
+   ]
+  },
+  {
+   "name": "@prisma/engines",
+   "publishers": [
+    "trusted:github"
+   ]
+  },
+  {
+   "name": "node-sass",
+   "publishers": [
+    "saperski",
+    "xzyfer"
+   ]
+  },
+  {
+   "name": "canvas",
+   "publishers": [
+    "calebhearon",
+    "trusted:github",
+    "zbjornson"
+   ]
+  },
+  {
+   "name": "fsevents",
+   "publishers": [
+    "es128",
+    "paulmillr",
+    "pipobscure"
+   ]
+  },
+  {
+   "name": "bufferutil",
+   "publishers": [
+    "3rdeden",
+    "lpinca"
+   ]
+  },
+  {
+   "name": "utf-8-validate",
+   "publishers": [
+    "lpinca"
+   ]
+  },
+  {
+   "name": "es5-ext",
+   "publishers": [
+    "medikoo"
+   ]
+  },
+  {
+   "name": "deasync",
+   "publishers": [
+    "abbr"
+   ]
+  },
+  {
+   "name": "re2",
+   "publishers": [
+    "elazutkin"
+   ]
+  },
+  {
+   "name": "cpu-features",
+   "publishers": [
+    "mscdex"
+   ]
+  },
+  {
+   "name": "ssh2",
+   "publishers": [
+    "mscdex"
+   ]
+  },
+  {
+   "name": "@sentry/cli",
+   "publishers": [
+    "sentry-bot"
+   ]
+  },
+  {
+   "name": "lefthook",
+   "publishers": [
+    "mrexox",
+    "trusted:github"
+   ]
+  },
+  {
+   "name": "vue-demi",
+   "publishers": [
+    "antfu",
+    "posva"
+   ]
+  },
+  {
+   "name": "nodemon",
+   "publishers": [
+    "remy",
+    "trusted:github"
+   ]
+  },
+  {
+   "name": "ngrok",
+   "publishers": [
+    "bubenshchykov",
+    "philnash"
+   ]
+  },
+  {
+   "name": "dtrace-provider",
+   "publishers": [
+    "chrisa",
+    "dap",
+    "melloc",
+    "tjfontaine"
+   ]
+  },
+  {
+   "name": "chromedriver",
+   "publishers": [
+    "trusted:github"
+   ]
+  },
+  {
+   "name": "geckodriver",
+   "publishers": [
+    "trusted:github",
+    "vladikoff",
+    "wdio-user"
+   ]
+  },
+  {
+   "name": "node-pty",
+   "publishers": [
+    "microsoft1es"
+   ]
+  },
+  {
+   "name": "keytar",
+   "publishers": [
+    "shiftkey"
+   ]
+  },
+  {
+   "name": "@vscode/ripgrep",
+   "publishers": [
+    "microsoft1es",
+    "roblourens",
+    "vscode-bot"
+   ]
+  },
+  {
+   "name": "@ast-grep/cli",
+   "publishers": [
+    "herringtondarkholme",
+    "trusted:github"
+   ]
+  },
+  {
+   "name": "@anthropic-ai/claude-code",
+   "publishers": [
+    "trusted:github"
+   ]
+  },
+  {
+   "name": "workerd",
+   "publishers": [
+    "trusted:github"
+   ]
+  },
+  {
+   "name": "edgedriver",
+   "publishers": [
+    "trusted:github",
+    "wdio-user"
+   ]
+  },
+  {
+   "name": "sodium-native",
+   "publishers": [
+    "kasperisager",
+    "mafintosh",
+    "trusted:github"
+   ]
+  },
+  {
+   "name": "argon2",
+   "publishers": [
+    "ranisalt",
+    "trusted:github"
+   ]
+  },
+  {
+   "name": "libxmljs",
+   "publishers": [
+    "defunctzombie",
+    "rchipka"
+   ]
+  },
+  {
+   "name": "zeromq",
+   "publishers": [
+    "aminya"
+   ]
+  },
+  {
+   "name": "oracledb",
+   "publishers": [
+    "cjbj",
+    "sharadchan87"
+   ]
+  },
+  {
+   "name": "@datadog/native-metrics",
+   "publishers": [
+    "datadog",
+    "trusted:github"
+   ]
+  },
+  {
+   "name": "appium",
+   "publishers": [
+    "jlipps",
+    "trusted:github"
+   ]
+  },
+  {
+   "name": "bun",
+   "publishers": [
+    "trusted:github"
+   ]
+  }
+ ]
+}

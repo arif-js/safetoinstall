@@ -1,0 +1,63 @@
+name: Release
+
+# Runs only when a version tag such as v0.1.0 is pushed. Nothing here runs on a normal push.
+# It checks the versions, runs every check, publishes safetoinstall to npm through OIDC Trusted
+# Publishing with provenance (no stored token), creates the GitHub Release with the tarball, and
+# then publishes server.json to the MCP Registry.
+#
+# npm Trusted Publisher, set once on npmjs.com:
+#   package: safetoinstall · owner: arif-js · repo: safetoinstall · workflow: release.yml
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+  id-token: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          registry-url: 'https://registry.npmjs.org'
+      - name: Check versions
+        run: node scripts/check-release.mjs --tag "${GITHUB_REF_NAME}" --publish
+      - run: npm ci --ignore-scripts
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - name: Package
+        run: |
+          npm pack
+          sha256sum safetoinstall-*.tgz > SHA256SUMS
+          cat SHA256SUMS
+      - name: Publish to npm through OIDC Trusted Publishing
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          if npm view "safetoinstall@${version}" version > /dev/null 2>&1; then
+            echo "safetoinstall@${version} is already on npm; skipping."
+          else
+            npm install -g npm@^11.5.1
+            npm publish safetoinstall-*.tgz --provenance --access public
+          fi
+      - name: Create the GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view "${GITHUB_REF_NAME}" > /dev/null 2>&1; then
+            gh release create "${GITHUB_REF_NAME}" safetoinstall-*.tgz SHA256SUMS --title "${GITHUB_REF_NAME}" --generate-notes
+          fi
+
+  mcp-registry:
+    needs: release
+    permissions:
+      contents: read
+      id-token: write
+    uses: ./.github/workflows/mcp-registry.yml

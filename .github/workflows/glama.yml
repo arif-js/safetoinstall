@@ -1,0 +1,22 @@
+name: Glama image
+
+# Builds the Dockerfile that Glama uses and checks that the MCP server starts and lists its
+# tools over stdio. Runs on every push, on any branch, so a broken image is caught before it
+# reaches main.
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the MCP server image
+        run: docker build -t safetoinstall-mcp-check .
+      - name: The image starts and lists its tools over stdio
+        run: scripts/mcp-smoke.sh safetoinstall-mcp-check check_package

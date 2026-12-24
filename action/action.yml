@@ -1,0 +1,42 @@
+name: safetoinstall
+description: Fails a pull request that adds a blocked npm or PyPI package to a lockfile, and names the reason.
+author: arif-js
+branding:
+  icon: shield
+  color: green
+inputs:
+  base:
+    description: Git ref to compare against. Defaults to the pull request base branch.
+    required: false
+    default: ""
+  fail-on:
+    description: Fail the check on "block" (default) or on "warn" too.
+    required: false
+    default: block
+  working-directory:
+    description: Folder that holds the lockfiles.
+    required: false
+    default: .
+runs:
+  using: composite
+  steps:
+    - name: Build safetoinstall
+      shell: bash
+      working-directory: ${{ github.action_path }}/..
+      run: |
+        npm ci --ignore-scripts --no-audit --no-fund
+        npm run build
+    - name: Fetch the base branch
+      if: ${{ github.event_name == 'pull_request' && inputs.base == '' }}
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      run: git fetch --no-tags --depth=1 origin "${{ github.base_ref }}"
+    - name: Check lockfile changes
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      env:
+        SAFETOINSTALL_BASE: ${{ inputs.base }}
+        GUARD_FAIL_ON: ${{ inputs.fail-on }}
+      run: |
+        BASE="${SAFETOINSTALL_BASE:-origin/${GITHUB_BASE_REF:-HEAD}}"
+        node "${{ github.action_path }}/../dist/cli/main.js" ci --base "$BASE" --fail-on "$GUARD_FAIL_ON"

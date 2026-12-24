@@ -1,0 +1,13 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+*.log
+.DS_Store
+demo-out/
+
+# Private maintainer notes, never committed
+/STATUS.md
+/.agents/skills/release-mcp-package/
+/.claude/skills/release-mcp-package

@@ -1,0 +1,44 @@
+name: Demo GIF
+
+# Run by hand from the Actions tab. Runs the README demo commands with full network access and
+# uploads docs/media/demo.gif as an artifact. With the commit box ticked it also pushes the GIF to the
+# demo-media branch (never to main), so it can be reviewed and merged.
+on:
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: Also push the GIF to the demo-media branch, so it can be reviewed and merged into main
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run build
+      - run: python3 -m pip install --user pillow
+      - run: node scripts/demo/run-demo.mjs
+      - run: python3 scripts/demo/render-gif.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: demo-gif
+          path: docs/media/demo.gif
+      - name: Push the GIF to the demo-media branch
+        if: ${{ inputs.commit }}
+        run: |
+          git config user.name arif
+          git config user.email 44969538+arif-js@users.noreply.github.com
+          git checkout -B demo-media
+          git add -f docs/media/demo.gif
+          git commit -m "Add the README demo GIF"
+          git push -f origin demo-media
