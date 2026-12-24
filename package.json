@@ -1,7 +1,7 @@
 {
   "name": "safetoinstall",
   "mcpName": "io.github.arif-js/safetoinstall",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Checks npm and PyPI packages before you or your AI agent installs them, and answers allow, warn or block with reasons. Local MCP server, CLI, Claude Code hook and GitHub Action.",
   "type": "module",
   "license": "MIT",
