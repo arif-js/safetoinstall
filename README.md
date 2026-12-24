@@ -1,6 +1,23 @@
+<div align="center">
+
 # safetoinstall
 
-Checks npm and PyPI packages before you or your AI agent installs them, and answers allow, warn or block with plain reasons. It runs on your own machine as a local MCP server, a CLI with an install wrapper, a Claude Code hook and a GitHub Action. No account, no server, only public data.
+**Checks npm and PyPI packages before you or your AI agent installs them.**
+
+Every package gets a clear answer, allow, warn or block, with plain reasons. Runs on your machine as a local MCP server, a CLI, a Claude Code hook and a GitHub Action, with no account and only public data.
+
+[![npm](https://img.shields.io/npm/v/safetoinstall)](https://www.npmjs.com/package/safetoinstall)
+[![CI](https://github.com/arif-js/safetoinstall/actions/workflows/ci.yml/badge.svg)](https://github.com/arif-js/safetoinstall/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![MCP](https://img.shields.io/badge/MCP-server-8A2BE2)](https://modelcontextprotocol.io)
+[![Glama](https://glama.ai/mcp/servers/arif-js/safetoinstall/badges/score.svg)](https://glama.ai/mcp/servers/arif-js/safetoinstall)
+[![Node](https://img.shields.io/node/v/safetoinstall)](https://nodejs.org)
+
+[What it checks](#what-it-checks) · [Install](#install) · [Claude Code](#use-it-with-claude-code) · [MCP tools](#mcp-tools) · [CLI](#cli) · [GitHub Action](#github-action) · [Privacy](#privacy-and-data) · [Docs](#docs)
+
+</div>
+
+---
 
 ![safetoinstall blocking a removed malicious npm package and a made up PyPI name, then the Claude Code hook denying the install](docs/media/demo.gif)
 
