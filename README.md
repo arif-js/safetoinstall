@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="https://raw.githubusercontent.com/arif-js/safetoinstall/main/docs/media/icon.png" alt="safetoinstall icon: a package box with a shield and a check mark" width="112" height="112" />
+
 # safetoinstall
 
 **Checks npm and PyPI packages before you or your AI agent installs them.**

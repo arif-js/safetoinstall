@@ -9,6 +9,13 @@
   },
   "websiteUrl": "https://github.com/arif-js/safetoinstall#readme",
   "version": "0.1.1",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/arif-js/safetoinstall/main/docs/media/icon.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    }
+  ],
   "packages": [
     {
       "registryType": "npm",
