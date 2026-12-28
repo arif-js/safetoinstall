@@ -14,6 +14,7 @@ Every package gets a clear answer, allow, warn or block, with plain reasons. Run
 [![MCP](https://img.shields.io/badge/MCP-server-8A2BE2)](https://modelcontextprotocol.io)
 [![Glama](https://glama.ai/mcp/servers/arif-js/safetoinstall/badges/score.svg)](https://glama.ai/mcp/servers/arif-js/safetoinstall)
 [![Node](https://img.shields.io/node/v/safetoinstall)](https://nodejs.org)
+[![GitHub stars](https://img.shields.io/github/stars/arif-js/safetoinstall?style=social)](https://github.com/arif-js/safetoinstall)
 
 [What it checks](#what-it-checks) · [Install](#install) · [Claude Code](#use-it-with-claude-code) · [MCP tools](#mcp-tools) · [CLI](#cli) · [GitHub Action](#github-action) · [Privacy](#privacy-and-data) · [Docs](#docs)
 
@@ -199,6 +200,12 @@ From 0.1.1 on, a tagged release publishes `safetoinstall` to npm with provenance
 - [Technical analysis](docs/technical-analysis.md): architecture, components, MCP tools
 - [Edge cases](docs/edge-cases.md)
 - [Goals and test cases](docs/goals-and-tests.md): the definition of done for version 1
+
+## Support
+
+If safetoinstall helped you, please consider giving it a star on GitHub.
+
+Found a bug or have a suggestion? Open an [issue](https://github.com/arif-js/safetoinstall/issues).
 
 ## License
 
