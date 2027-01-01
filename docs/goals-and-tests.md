@@ -32,7 +32,7 @@ Reuse the registry lookups in seekpack's `src/backends/packages.ts` as the start
 
 ### Integration
 
-16. Top 1,000 npm packages: false alarm rate under 2 percent (nightly job, live network).
+16. Top 1,000 npm packages: false alarm rate under 2 percent (nightly job, live network). A package whose only warning is a new version is listed but not counted, because that warning is correct.
 17. `guard npm install` installs only on allow and stops on block.
 18. Lockfile diff: adding a risky package in a sample repo is reported; deep new packages are found through `--package-lock-only --ignore-scripts`.
 19. GitHub Action fails a pull request that adds a blocked package and names the reason.

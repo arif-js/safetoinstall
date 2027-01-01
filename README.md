@@ -187,7 +187,7 @@ npm run typecheck
 npm run build
 ```
 
-`npm run test:top1000` checks the 1,000 most downloaded npm packages live and fails if the false alarm rate reaches 2 percent. It runs nightly in GitHub Actions.
+`npm run test:top1000` checks the 1,000 most downloaded npm packages live and fails if the false alarm rate reaches 2 percent. Packages that only have a new version warning are listed but not counted. It runs nightly in GitHub Actions.
 
 Unit tests use recorded registry answers in `test/fixtures/registry` and defanged attack samples in `test/fixtures/attacks`; they never touch the network.
 

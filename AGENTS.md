@@ -40,7 +40,7 @@ npm run test:top1000
 npm run update-data
 ```
 
-`test:top1000` is test 16 (false alarm rate on the top 1,000 npm packages, under 2 percent); it also runs nightly in `.github/workflows/nightly.yml`. `update-data` refreshes `data/top-npm.json` and `data/top-pypi.json`. Behind a proxy, prefix Node commands with `NODE_USE_ENV_PROXY=1`. `npx tsx scripts/record-fixtures.ts 100` re-records the registry fixtures.
+`test:top1000` is test 16 (false alarm rate on the top 1,000 npm packages, under 2 percent; packages with only a `new-version` warning are listed but not counted); it also runs nightly in `.github/workflows/nightly.yml`. `update-data` refreshes `data/top-npm.json` and `data/top-pypi.json`. Behind a proxy, prefix Node commands with `NODE_USE_ENV_PROXY=1`. `npx tsx scripts/record-fixtures.ts 100` re-records the registry fixtures.
 
 ## 4. Architecture map
 
